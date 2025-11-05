@@ -1,0 +1,107 @@
+/* Estilos de layout para a aplicação */
+@use 'variables' as *;
+
+/* Main */
+.main {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Form container */
+.ticket-form {
+  width: 280px;
+  background: #fff;
+  padding: $content-padding;
+  border-radius: $radius;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.ticket-form h2 {
+  margin-bottom: 1rem;
+}
+.ticket-form label {
+  font-size: 0.9rem;
+  color: #374151;
+}
+.ticket-form input,
+.ticket-form textarea,
+.ticket-form select {
+  width: 100%;
+  margin-top: 4px;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border: 1px solid $input-border;
+  border-radius: 0.375rem;
+  font-size: 0.9rem;
+}
+.ticket-form button {
+  width: 100%;
+  background-color: $brand-blue;
+  color: #fff;
+  border: none;
+  padding: 0.6rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.ticket-form button:hover {
+  background-color: $brand-blue-dark;
+}
+
+/* Dashboard / main content */
+.dashboard {
+  flex: 1;
+  padding: $content-padding;
+  border-radius: $radius;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.header-row button {
+  background-color: #e2e8f0;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.header-row button:hover {
+  background-color: #e5e7eb;
+}
+.columns {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.columns > div {
+  flex: 1;
+}
+.empty,
+.empty-box {
+  text-align: center;
+  padding: 1.5rem;
+  color: #9ca3af;
+}
+
+/* Sidebar */
+.sidebar {
+  width: $sidebar-width;
+  background: #fff;
+  border-right: 1px solid $card-border;
+  padding: $content-padding;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+.sidebar hr{
+  margin: 1.5rem -1.5rem 1.5rem -1.5rem;
+}
+
+#subtitle {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+.offcanvas-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+}

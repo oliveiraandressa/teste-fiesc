@@ -1,0 +1,42 @@
+/* Estilos utilitários para a aplicação */
+
+@use 'variables' as *;
+
+/* Form control background and placeholder styles */
+.form-control {
+  background-color: $bg !important;
+  &::placeholder {
+    color: #c0c8d4 !important;
+  }
+}
+.form-select {
+  background-color: $bg !important;
+}
+
+
+/* full-bleed hr helper (use classes where needed) */
+.full-bleed {
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  margin-left: calc(-1 * var(--content-padding, #{$content-padding}));
+  width: calc(100% + 2 * var(--content-padding, #{$content-padding}));
+  border: 0;
+  border-top: 1px solid #9f9f9f;
+}
+
+/* small utilities */
+.ms-auto {
+  margin-left: auto !important;
+}
+.hide-mobile {
+  display: none;
+}
+@media (min-width: 768px) {
+  .hide-desktop {
+    display: none;
+  }
+  .hide-mobile {
+    display: block;
+  }
+}

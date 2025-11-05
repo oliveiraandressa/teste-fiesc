@@ -1,0 +1,49 @@
+services:
+  # Roda o banco de dados Postgres
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: testeFiesc
+      POSTGRES_DB: tickets
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+  
+  # Roda o adminer para gerenciar o banco de dados via interface web
+  adminer:
+    image: adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+  # Roda o backend Node.js
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - DATABASE_URL=postgresql://user:testeFiesc@db:5432/tickets
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/usr/src/app
+
+  # Roda o frontend React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "http://backend:4000"
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+volumes:
+  pgdata:

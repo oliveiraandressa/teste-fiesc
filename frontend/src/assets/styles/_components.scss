@@ -1,0 +1,79 @@
+/* Estilos de componentes para a aplicação */
+
+@use 'variables' as *;
+
+/* Cards */
+.ticket-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #6c737f;
+  background: #f9fafb;
+  border: 1px solid $card-border;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+.ticket-card h4 {
+  margin: 0 0 0.25rem;
+}
+
+/* Tags */
+.tag {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  color: #fff;
+  font-weight: 600;
+}
+.tag.critical {
+  background-color: #db3343;
+}
+.tag.high {
+  background-color: #ffbf05;
+}
+.tag.low {
+  background-color: #24a541;
+}
+
+/* Dashboard action button */
+.btn-process {
+  min-height: 45px;
+  background-color: #e2e8f0;
+  color: #555f6e;
+  font-weight: 700 !important;
+  border: none;
+}
+.btn-process:hover {
+  background-color: #acacac;
+  color: #323539;
+}
+
+/* Empty queue box */
+.fila-vazia-box {
+  background-color: #ffffff;
+  border: 2px dashed $input-border;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  color: #9ca3af;
+  font-weight: 500;
+  text-align: center;
+}
+
+.badge-custom {
+  font-weight: 600;
+  border-radius: 1rem;
+  font-size:smaller;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  min-width: 65px;
+  margin-bottom: 10px ;
+  
+}
+.badge-custom.bg-warning{
+    color: #000 !important;
+}
+
+.badge-custom.bg-info{
+    color: #000 !important;
+  }
